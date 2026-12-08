@@ -2,12 +2,12 @@ import { fetchArtworks, subscribe, demo } from './db.js';
 import { createGallery } from './gallery.js';
 import { openArtwork } from './popup.js';
 import { renderWishes } from './wishes.js';
-import { buildStars, startSnow, setPaused, reduce } from './effects.js';
+import { buildLights, buildStars, startSnow, setPaused, reduce } from './effects.js';
 import { MAX_FLOATING, MAX_FLOATING_MOBILE } from './config.js';
 const MAX = innerWidth < 600 ? MAX_FLOATING_MOBILE : MAX_FLOATING;
 
 const $ = (id) => document.getElementById(id);
-buildStars($('sky')); startSnow($('snow'));
+buildLights($('lights')); buildStars($('sky')); startSnow($('snow'));
 if (demo) $('demo-tag').textContent = ' (demo mode)';
 
 const all = new Map();

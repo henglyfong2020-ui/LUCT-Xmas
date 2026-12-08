@@ -1,9 +1,9 @@
 import { DrawingCanvas } from './drawing.js';
 import { submitArtwork, demo } from './db.js';
-import { startSnow } from './effects.js';
+import { buildLights, startSnow } from './effects.js';
 
 const $ = (s) => document.querySelector(s), $$ = (s) => document.querySelectorAll(s);
-startSnow($('#snow'));
+buildLights($('#lights')); startSnow($('#snow'));
 const pad = new DrawingCanvas($('#pad'));
 pad.onChange = () => { $('#undo').disabled = !pad.strokes.length; $('#redo').disabled = !pad.redoStack.length; };
 

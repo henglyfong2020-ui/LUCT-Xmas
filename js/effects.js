@@ -2,6 +2,16 @@ export const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let paused = reduce;
 export const setPaused = (v) => { paused = v; };
 
+export function buildLights(el) { // string of orange and white bulbs under the header
+  if (!el) return;
+  const n = Math.round(innerWidth / 38);
+  for (let i = 0; i < n; i++) {
+    const b = document.createElement('i');
+    b.style.cssText = `--c:${i % 2 ? '#fff' : '#ff7a1a'};--d:${(i % 6) * 0.4}s;margin-top:${i % 2 ? 6 : 1}px`;
+    el.append(b);
+  }
+}
+
 export function buildStars(el, n = 38) {
   for (let i = 0; i < n; i++) {
     const s = document.createElement('i');
