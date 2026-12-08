@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drawing Studio · Christmas Wonderland</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Caveat:wght@600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<header class="top">
+  <a class="logo" href="index.html" aria-label="Christmas Wonderland home"><img src="assets/logo.png" alt="AIESEC in LUCT" width="480" height="206"></a>
+  <nav aria-label="Main"><a href="index.html#gallery">Gallery</a><a class="cta" href="index.html">Home</a></nav>
+</header>
+
+<main class="studio">
+  <section class="panel">
+    <h1>Drawing Studio</h1>
+    <p class="hint">Pick a color and draw with your finger or mouse. Made a mistake? Tap Undo.</p>
+    <div class="canvas-wrap"><canvas id="pad" aria-label="Drawing canvas"></canvas></div>
+    <div class="tools" role="group" aria-label="Tools">
+      <button class="tool" data-tool="brush" aria-pressed="true" type="button">Brush</button>
+      <button class="tool" data-tool="eraser" aria-pressed="false" type="button">Eraser</button>
+      <span class="sizes" role="group" aria-label="Brush size">
+        <button class="tool" data-size="4" aria-label="Thin" aria-pressed="false" type="button"><i style="--d:4px"></i></button>
+        <button class="tool" data-size="10" aria-label="Medium" aria-pressed="true" type="button"><i style="--d:10px"></i></button>
+        <button class="tool" data-size="20" aria-label="Thick" aria-pressed="false" type="button"><i style="--d:18px"></i></button>
+        <button class="tool" data-size="36" aria-label="Extra thick" aria-pressed="false" type="button"><i style="--d:26px"></i></button>
+      </span>
+    </div>
+    <div class="tools">
+      <div class="swatches" id="swatches" role="group" aria-label="Colors"></div>
+      <label class="picker">Custom<input type="color" id="custom" value="#ff7a1a" aria-label="Custom color"></label>
+    </div>
+    <div class="tools">
+      <button class="tool" id="undo" type="button" disabled>Undo</button>
+      <button class="tool" id="redo" type="button" disabled>Redo</button>
+      <button class="tool" id="clear" type="button">Clear</button>
+      <button class="tool" id="download" type="button">Save as PNG</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Share it with the LC</h2>
+    <form id="form" autocomplete="off">
+      <label>Your name<input name="artist_name" required maxlength="60" placeholder="e.g. Sophea"></label>
+      <label>Title of your drawing<input name="artwork_title" required maxlength="80" placeholder="e.g. Sleepy Snowman"></label>
+      <label>Christmas message<textarea name="christmas_message" required maxlength="200" rows="4" placeholder="Write a short wish for everyone"></textarea></label>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" id="submit" type="submit">Submit Artwork</button>
+      <p class="msg" id="msg" role="status"></p>
+      <a class="see" id="see" href="index.html#gallery" hidden>See the gallery</a>
+    </form>
+  </section>
+</main>
+<script type="module" src="js/studio.js"></script>
+</body>
+</html>
