@@ -24,12 +24,12 @@
     <div class="tools" role="group" aria-label="Tools">
       <button class="tool" data-tool="brush" aria-pressed="true" type="button">Brush</button>
       <button class="tool" data-tool="eraser" aria-pressed="false" type="button">Eraser</button>
-      <span class="sizes" role="group" aria-label="Brush size">
-        <button class="tool" data-size="4" aria-label="Thin" aria-pressed="false" type="button"><i style="--d:4px"></i></button>
-        <button class="tool" data-size="10" aria-label="Medium" aria-pressed="true" type="button"><i style="--d:10px"></i></button>
-        <button class="tool" data-size="20" aria-label="Thick" aria-pressed="false" type="button"><i style="--d:18px"></i></button>
-        <button class="tool" data-size="36" aria-label="Extra thick" aria-pressed="false" type="button"><i style="--d:26px"></i></button>
-      </span>
+    </div>
+    <div class="sizebar">
+      <label for="size">Size</label>
+      <input type="range" id="size" min="1" max="80" step="1" value="10">
+      <output id="sizeOut" for="size">10</output>
+      <span class="size-preview" aria-hidden="true"><i id="sizeDot"></i></span>
     </div>
     <div class="tools">
       <div class="swatches" id="swatches" role="group" aria-label="Colors"></div>
